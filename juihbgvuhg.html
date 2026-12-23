@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steven 方浤豪 | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1220;
+      --text: #e8eaf2;
+      --text-muted: #c2c9e0;
+      --accent: #00d9c0;
+      --accent-soft: rgba(0, 217, 192, 0.14);
+      --accent-border: rgba(0, 217, 192, 0.36);
+      --surface: #171b30;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background langit malam ASDASD.jpg + overlay gelap agar teks tetap jelas */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(15, 18, 32, 0.52) 0%,
+          rgba(15, 18, 32, 0.68) 100%
+        ),
+        url("ASDASD.jpg") center / cover no-repeat;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero {
+      width: 100%;
+      max-width: 1180px;
+      padding: 64px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 64px;
+    }
+
+    /* Left Side: Text Content */
+    .hero-content {
+      flex: 1.25;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      margin-bottom: 24px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Typewriter Line */
+    .typewriter-line {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      min-height: 2.4rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .typewriter-text {
+      color: var(--accent);
+    }
+
+    .cursor {
+      display: inline-block;
+      margin-left: 3px;
+      color: var(--accent);
+      font-weight: 400;
+      animation: blink 0.8s steps(1, end) infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .intro {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+      line-height: 1.75;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Social Icons */
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: rgba(23, 27, 48, 0.72);
+      border: 1px solid rgba(232, 234, 242, 0.2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* CTA Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0b101d;
+      border: 2px solid var(--accent);
+      box-shadow: 0 10px 24px rgba(0, 217, 192, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 217, 192, 0.38);
+    }
+
+    .btn-secondary {
+      background-color: rgba(15, 18, 32, 0.45);
+      color: var(--text);
+      border: 2px solid rgba(232, 234, 242, 0.34);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Right Side: Avatar & Decorative Elements */
+    .hero-visual {
+      flex: 0.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-stage {
+      position: relative;
+      width: 360px;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dashed-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(0, 217, 192, 0.45);
+      animation: spin 32s linear infinite;
+      pointer-events: none;
+    }
+
+    .dashed-ring-inner {
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1px dashed rgba(232, 234, 242, 0.22);
+      animation: spin-reverse 24s linear infinite;
+      pointer-events: none;
+    }
+
+    .glow {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 217, 192, 0.3), transparent 70%);
+      filter: blur(24px);
+      z-index: 0;
+    }
+
+    .avatar-frame {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--accent), rgba(232, 234, 242, 0.2));
+      z-index: 1;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background-color: var(--surface);
+    }
+
+    .deco-chip {
+      position: absolute;
+      z-index: 2;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: rgba(23, 27, 48, 0.92);
+      border: 1px solid rgba(0, 217, 192, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+    }
+
+    .chip-1 {
+      top: 18px;
+      right: 26px;
+      transform: rotate(8deg);
+    }
+
+    .chip-2 {
+      bottom: 26px;
+      left: 16px;
+      transform: rotate(-8deg);
+    }
+
+    .chip-3 {
+      top: 52%;
+      right: -6px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.15rem;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 48px 20px 64px;
+        gap: 40px;
+      }
+
+      .typewriter-line {
+        justify-content: center;
+      }
+
+      .intro {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .avatar-stage {
+        width: 280px;
+        height: 280px;
+      }
+
+      .avatar-frame {
+        width: 220px;
+        height: 220px;
+      }
+
+      .glow {
+        width: 220px;
+        height: 220px;
+      }
+
+      .chip-1 {
+        top: 8px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+      }
+
+      .chip-2 {
+        bottom: 12px;
+        left: 8px;
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+      }
+
+      .chip-3 {
+        right: -4px;
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" aria-label="個人簡介">
+    <!-- Left side: Text -->
+    <div class="hero-content">
+      <div class="badge">👋 Welcome to my portfolio</div>
+      <h1>Hi, I'm Steven 方浤豪</h1>
+      <p class="typewriter-line" aria-live="polite">
+        I'm a&nbsp;<span id="typewriter" class="typewriter-text"></span><span class="cursor" aria-hidden="true">|</span>
+      </p>
+      <p class="intro">
+        Hi, I'm Steven (方浤豪), a Marketing student at Overseas Chinese University who is currently working and learning at Starbucks. Outside of school and work, I enjoy relaxing by playing games, watching movies, and sleeping while watching videos on my phone. My main strength is being great at finding information.
+      </p>
+
+      <!-- Social Icons -->
+      <div class="social-links" aria-label="Social links">
+        <a href="#" class="social-link" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5Zm9.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm2 0 6 5 6-5H6Zm12 12V8.6l-5.36 4.47a1 1 0 0 1-1.28 0L6 8.6V18h12Z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.94 8.5v9H4v-9h2.94ZM5.47 4.25a1.71 1.71 0 1 1 0 3.42 1.71 1.71 0 0 1 0-3.42ZM19.99 17.5h-2.93v-4.63c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.77 1.2-1.77 2.44v4.71h-2.93v-9h2.81v1.23h.04c.39-.74 1.35-1.52 2.77-1.52 2.97 0 3.52 1.95 3.52 4.49v4.8Z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LINE" title="LINE">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.96 2.02 5.55 5.03 6.93-.22.8-.79 2.9-.91 3.35-.14.55.2.54.42.39.17-.12 2.73-1.85 3.84-2.6.52.08 1.07.12 1.62.12 5.52 0 10-3.58 10-8s-4.48-8-10-8Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary">Contact Me</a>
+        <a href="#projects" class="btn btn-secondary">View Projects</a>
+      </div>
+    </div>
+
+    <!-- Right side: Circular Avatar & Decorations -->
+    <div class="hero-visual">
+      <div class="avatar-stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="dashed-ring" aria-hidden="true"></div>
+        <div class="dashed-ring-inner" aria-hidden="true"></div>
+
+        <div class="avatar-frame">
+          <img
+            src="年輕講者的簡報時刻.jpg"
+            alt="Steven 方浤豪"
+            class="avatar"
+          />
+        </div>
+
+        <div class="deco-chip chip-1" aria-hidden="true" title="查詢資訊">🔍</div>
+        <div class="deco-chip chip-2" aria-hidden="true" title="遊戲">🎮</div>
+        <div class="deco-chip chip-3" aria-hidden="true" title="咖啡">☕</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const roles = [
+      "Marketing Student",
+      "Starbucks Partner",
+      "Information Finder",
+      "Gamer"
+    ];
+
+    const typewriterEl = document.getElementById("typewriter");
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    const typingSpeed = 95;
+    const deletingSpeed = 55;
+    const pauseTime = 2000;
+
+    function typeEffect() {
+      const currentRole = roles[roleIndex];
+
+      if (!isDeleting) {
+        typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentRole.length) {
+          isDeleting = true;
+          setTimeout(typeEffect, pauseTime);
+          return;
+        }
+        setTimeout(typeEffect, typingSpeed);
+      } else {
+        typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+          isDeleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          setTimeout(typeEffect, 300);
+          return;
+        }
+        setTimeout(typeEffect, deletingSpeed);
+      }
+    }
+
+    typeEffect();
+  </script>
+</body>
+</html>
